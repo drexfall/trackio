@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.trackio"
+          path="/org/gnome/shell/extensions/trackio/">
+
+    <key name="enabled-tools" type="as">
+      <default>['claude', 'gemini']</default>
+      <summary>Enabled AI tools to track</summary>
+      <description>List of tool IDs to actively monitor for usage time</description>
+    </key>
+
+    <key name="tool-limits" type="s">
+      <default>'{"claude":60,"gemini":60}'</default>
+      <summary>Daily usage limits in minutes per tool (JSON object)</summary>
+    </key>
+
+    <key name="notification-threshold" type="i">
+      <default>80</default>
+      <range min="10" max="100"/>
+      <summary>Warning notification threshold as percentage of daily limit</summary>
+    </key>
+
+    <key name="notify-on-limit" type="b">
+      <default>true</default>
+      <summary>Send notification when daily limit is reached</summary>
+    </key>
+
+    <key name="notify-on-threshold" type="b">
+      <default>true</default>
+      <summary>Send warning notification when threshold is crossed</summary>
+    </key>
+
+    <key name="show-total-in-panel" type="b">
+      <default>true</default>
+      <summary>Show total usage time in the panel button label</summary>
+    </key>
+
+    <key name="reset-hour" type="i">
+      <default>0</default>
+      <range min="0" max="23"/>
+      <summary>Hour of day (0-23) to reset daily usage counters</summary>
+    </key>
+
+    <key name="tracked-browsers" type="as">
+      <default>['firefox', 'Firefox', 'Firefox-esr', 'Nightly', 'google-chrome', 'Google-chrome', 'chromium', 'Chromium', 'brave-browser', 'Brave-browser', 'microsoft-edge', 'Microsoft-edge', 'opera', 'Opera', 'vivaldi', 'Vivaldi', 'epiphany', 'Epiphany']</default>
+      <summary>WM_CLASS names of browsers to monitor window titles for</summary>
+    </key>
+
+    <key name="sync-intervals" type="s">
+      <default>'{}'</default>
+      <summary>API sync intervals in minutes per tool (JSON object)</summary>
+      <description>Map of tool ID to sync interval in minutes, e.g. {"claude":15,"gemini":30}</description>
+    </key>
+
+  </schema>
+</schemalist>

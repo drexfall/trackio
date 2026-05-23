@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set version from tag
+        id: version
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Update metadata version
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib
+          p = pathlib.Path("metadata.json")
+          m = json.loads(p.read_text())
+          m["version"] = int("${{ steps.version.outputs.VERSION }}")
+          p.write_text(json.dumps(m, indent=2) + "\n")
+          EOF
+
+      - name: Package extension zip
+        run: |
+          UUID="trackio@drexfall.com"
+          ZIP="${UUID}.zip"
+          zip -j "$ZIP" \
+            metadata.json \
+            extension.js \
+            prefs.js \
+            stylesheet.css \
+            install.sh
+          zip "$ZIP" schemas/org.gnome.shell.extensions.trackio.gschema.xml
+          zip "$ZIP" scripts/browser_cookies.py scripts/claude_usage.py scripts/chatgpt_usage.py scripts/gemini_usage.py
+          echo "ZIP=$ZIP" >> "$GITHUB_ENV"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "trackio ${{ github.ref_name }}"
+          body: |
+            ## Installation
+
+            **Option A — zip (recommended)**
+
+            1. Download `trackio@drexfall.com.zip` below.
+            2. Open GNOME Extensions app → Install from file → select the zip.
+               Or via terminal:
+               ```
+               gnome-extensions install trackio@drexfall.com.zip
+               ```
+            3. Enable the extension, then reload GNOME Shell.
+               - Xorg: `Alt+F2` → type `r` → Enter
+               - Wayland: log out and back in
+
+            **Option B — git clone**
+
+            ```bash
+            git clone https://github.com/${{ github.repository }}.git
+            cd trackio
+            bash install.sh
+            ```
+
+            ## Requirements
+
+            - GNOME Shell 45 – 49
+            - Python 3.8+
+            - Optional: `pip install pycryptodome` for Chrome/Chromium cookie decryption
+            - Optional: `pip install curl-cffi` for improved ChatGPT session handling
+          files: ${{ env.ZIP }}
+          fail_on_unmatched_files: true
+          generate_release_notes: true

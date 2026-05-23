@@ -1,0 +1,16 @@
+{
+  "name": "trackio",
+  "description": "Track Claude and Gemini usage limits directly from your top-bar",
+  "uuid": "trackio@drexfall.com",
+  "version": 1,
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49"
+  ],
+  "url": "https://github.com/drexfall/trackio",
+  "settings-schema": "org.gnome.shell.extensions.trackio",
+  "gettext-domain": "trackio"
+}

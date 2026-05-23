@@ -1,0 +1,6 @@
+schemas/gschemas.compiled
+*.zip
+venv/
+__pycache__/
+*.pyc
+.idea
